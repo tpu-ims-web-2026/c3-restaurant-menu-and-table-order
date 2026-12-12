@@ -1,0 +1,163 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111111;
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: #181818;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    color: #ff8c32;
+    letter-spacing: 3px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: #ff8c32;
+}
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #242424, #111111);
+}
+
+.hero h1 {
+    font-size: 58px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #cccccc;
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    background: #ff8c32;
+    color: #111;
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #ffa653;
+}
+
+.popular {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.popular h2 {
+    font-size: 32px;
+    margin-bottom: 25px;
+    color: #ff8c32;
+}
+
+.food-list {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.food {
+    background: #222;
+    padding: 30px;
+    border-radius: 15px;
+    width: 230px;
+}
+
+.food h3 {
+    margin: 15px 0;
+}
+
+.food p {
+    color: #ff8c32;
+}
+
+footer {
+    background: #181818;
+    padding: 25px;
+    text-align: center;
+    color: #aaa;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .food {
+        width: 100%;
+    }
+}
+
+.food {
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.food:hover {
+    transform: translateY(-8px);
+}
+
+.food img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.food h3 {
+    color: white;
+}
+
+.food p {
+    font-size: 18px;
+    font-weight: bold;
+}
