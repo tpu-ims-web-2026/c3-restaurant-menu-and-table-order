@@ -134,16 +134,7 @@
 
 <body>
 
-<header>
-    <div class="logo">BITE.</div>
-    <nav>
-        <a href="index.php">Home</a>
-        <a href="menu.php">Menu</a>
-        <a href="order.php">Table Order</a>
-        <a href="contact.php">Contact</a>
-        <a href="login.php">Login</a>
-    </nav>
-</header>
+<?php include 'header.php'; ?>
 
 <main>
 
@@ -176,7 +167,7 @@
         </div>
 
         <div class="menu-card" data-category="burgers">
-            <img src="assets/images/burger.jpg" alt="Cheese Burger">
+            <img src="assets/images/cheese_burger.jpg" alt="Cheese Burger">
             <h3>Cheese Burger</h3>
             <p>Beef patty topped with melted cheddar cheese.</p>
             <p class="menu-price">₺380,00</p>
@@ -184,7 +175,7 @@
         </div>
 
         <div class="menu-card" data-category="burgers">
-            <img src="assets/images/burger.jpg" alt="BBQ Burger">
+            <img src="assets/images/bbq_burger.jpg" alt="BBQ Burger">
             <h3>BBQ Burger</h3>
             <p>Grilled beef with smoky barbecue sauce.</p>
             <p class="menu-price">₺410,00</p>
@@ -192,7 +183,7 @@
         </div>
 
         <div class="menu-card" data-category="burgers">
-            <img src="assets/images/burger.jpg" alt="Chicken Burger">
+            <img src="assets/images/chicken_burger.jpg" alt="Chicken Burger">
             <h3>Chicken Burger</h3>
             <p>Crispy chicken with fresh lettuce and special sauce.</p>
             <p class="menu-price">₺320,00</p>
@@ -211,7 +202,7 @@
         </div>
 
         <div class="menu-card" data-category="pizzas">
-            <img src="assets/images/pizza.jpg" alt="Margherita Pizza">
+            <img src="assets/images/margherita_pizza.jpg" alt="Margherita Pizza">
             <h3>Margherita Pizza</h3>
             <p>Tomato sauce, mozzarella and fresh basil.</p>
             <p class="menu-price">₺390,00</p>
@@ -219,7 +210,7 @@
         </div>
 
         <div class="menu-card" data-category="pizzas">
-            <img src="assets/images/pizza.jpg" alt="Four Cheese Pizza">
+            <img src="assets/images/four_cheese_pizza.jpg" alt="Four Cheese Pizza">
             <h3>Four Cheese Pizza</h3>
             <p>A delicious combination of four different cheeses.</p>
             <p class="menu-price">₺470,00</p>
@@ -227,7 +218,7 @@
         </div>
 
         <div class="menu-card" data-category="pizzas">
-            <img src="assets/images/pizza.jpg" alt="Mexican Pizza">
+            <img src="assets/images/mexican_pizza.jpg" alt="Mexican Pizza">
             <h3>Mexican Pizza</h3>
             <p>Spicy peppers, cheese and special tomato sauce.</p>
             <p class="menu-price">₺460,00</p>
@@ -246,7 +237,7 @@
         </div>
 
         <div class="menu-card" data-category="sides">
-            <img src="assets/images/fries.jpg" alt="Onion Rings">
+            <img src="assets/images/onion_rings.jpg" alt="Onion Rings">
             <h3>Onion Rings</h3>
             <p>Crunchy golden onion rings.</p>
             <p class="menu-price">₺140,00</p>
@@ -254,7 +245,7 @@
         </div>
 
         <div class="menu-card" data-category="sides">
-            <img src="assets/images/fries.jpg" alt="Chicken Wings">
+            <img src="assets/images/chicken_wings.jpg" alt="Chicken Wings">
             <h3>Chicken Wings</h3>
             <p>Grilled chicken wings with a special sauce.</p>
             <p class="menu-price">₺220,00</p>
@@ -262,7 +253,7 @@
         </div>
 
         <div class="menu-card" data-category="sides">
-            <img src="assets/images/fries.jpg" alt="Chicken Nuggets">
+            <img src="assets/images/chicken_nuggets.jpg" alt="Chicken Nuggets">
             <h3>Chicken Nuggets</h3>
             <p>Crispy chicken bites served with dipping sauce.</p>
             <p class="menu-price">₺180,00</p>
@@ -280,7 +271,7 @@
         </div>
 
         <div class="menu-card" data-category="salads">
-            <img src="assets/images/salad.jpg" alt="Greek Salad">
+            <img src="assets/images/greek_salad.jpg" alt="Greek Salad">
             <h3>Greek Salad</h3>
             <p>Fresh vegetables, olives and feta cheese.</p>
             <p class="menu-price">₺230,00</p>
@@ -288,7 +279,7 @@
         </div>
 
         <div class="menu-card" data-category="salads">
-            <img src="assets/images/salad.jpg" alt="Chicken Salad">
+            <img src="assets/images/chicken_salad.jpg" alt="Chicken Salad">
             <h3>Chicken Salad</h3>
             <p>Grilled chicken served with fresh garden greens.</p>
             <p class="menu-price">₺270,00</p>
@@ -306,7 +297,7 @@
         </div>
 
         <div class="menu-card" data-category="desserts">
-            <img src="assets/images/dessert.jpg" alt="Cheesecake">
+            <img src="assets/images/cheesecake.jpg" alt="Cheesecake">
             <h3>Cheesecake</h3>
             <p>Creamy cheesecake with a sweet topping.</p>
             <p class="menu-price">₺190,00</p>
@@ -314,7 +305,7 @@
         </div>
 
         <div class="menu-card" data-category="desserts">
-            <img src="assets/images/dessert.jpg" alt="Tiramisu">
+            <img src="assets/images/tiramisu.jpg" alt="Tiramisu">
             <h3>Tiramisu</h3>
             <p>Classic Italian coffee-flavored dessert.</p>
             <p class="menu-price">₺180,00</p>
@@ -333,7 +324,7 @@
         </div>
 
         <div class="menu-card" data-category="drinks">
-            <img src="assets/images/drinks.jpg" alt="Fresh Lemonade">
+            <img src="assets/images/lemonade.jpg" alt="Fresh Lemonade">
             <h3>Fresh Lemonade</h3>
             <p>Freshly prepared homemade lemonade.</p>
             <p class="menu-price">₺95,00</p>
@@ -341,7 +332,7 @@
         </div>
 
         <div class="menu-card" data-category="drinks">
-            <img src="assets/images/drinks.jpg" alt="Iced Tea">
+            <img src="assets/images/iced_tea.jpg" alt="Iced Tea">
             <h3>Iced Tea</h3>
             <p>Cold and refreshing iced tea.</p>
             <p class="menu-price">₺80,00</p>
@@ -349,7 +340,7 @@
         </div>
 
         <div class="menu-card" data-category="drinks">
-            <img src="assets/images/drinks.jpg" alt="Milkshake">
+            <img src="assets/images/milkshake.jpg" alt="Milkshake">
             <h3>Milkshake</h3>
             <p>Rich and creamy vanilla milkshake.</p>
             <p class="menu-price">₺150,00</p>
@@ -357,7 +348,7 @@
         </div>
 
         <div class="menu-card" data-category="drinks">
-            <img src="assets/images/drinks.jpg" alt="Water">
+            <img src="assets/images/water.jpg" alt="Water">
             <h3>Water</h3>
             <p>Fresh bottled drinking water.</p>
             <p class="menu-price">₺30,00</p>
@@ -368,9 +359,7 @@
 
 </main>
 
-<footer>
-    <p>© 2026 BITE Restaurant. All rights reserved.</p>
-</footer>
+<?php include 'footer.php'; ?>
 
 <script>
     const filterButtons = document.querySelectorAll(".filter-btn");
