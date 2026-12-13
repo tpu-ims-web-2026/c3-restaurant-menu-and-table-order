@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -105,6 +104,8 @@
         }
 
         .add-btn {
+            display: inline-block;
+            text-decoration: none;
             background: #ff8c32;
             color: #111;
             border: none;
@@ -138,6 +139,8 @@
     <nav>
         <a href="index.php">Home</a>
         <a href="menu.php">Menu</a>
+        <a href="order.php">Table Order</a>
+        <a href="contact.php">Contact</a>
         <a href="login.php">Login</a>
     </nav>
 </header>
@@ -153,7 +156,7 @@
         <button class="filter-btn active" data-filter="all">All</button>
         <button class="filter-btn" data-filter="burgers">Burgers</button>
         <button class="filter-btn" data-filter="pizzas">Pizzas</button>
-        <button class="filter-btn" data-filter="sides">Sides & Snacks</button>
+        <button class="filter-btn" data-filter="sides">Sides &amp; Snacks</button>
         <button class="filter-btn" data-filter="salads">Salads</button>
         <button class="filter-btn" data-filter="desserts">Desserts</button>
         <button class="filter-btn" data-filter="drinks">Drinks</button>
@@ -169,7 +172,7 @@
             <span class="popular-tag">★ Popular</span>
             <p>Juicy beef patty with fresh lettuce and tomato.</p>
             <p class="menu-price">₺350,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Classic+Burger" class="add-btn">Order to Table</a>
         </div>
 
         <div class="menu-card" data-category="burgers">
@@ -177,7 +180,7 @@
             <h3>Cheese Burger</h3>
             <p>Beef patty topped with melted cheddar cheese.</p>
             <p class="menu-price">₺380,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Cheese+Burger" class="add-btn">Order to Table</a>
         </div>
 
         <div class="menu-card" data-category="burgers">
@@ -185,7 +188,7 @@
             <h3>BBQ Burger</h3>
             <p>Grilled beef with smoky barbecue sauce.</p>
             <p class="menu-price">₺410,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=BBQ+Burger" class="add-btn">Order to Table</a>
         </div>
 
         <div class="menu-card" data-category="burgers">
@@ -193,18 +196,18 @@
             <h3>Chicken Burger</h3>
             <p>Crispy chicken with fresh lettuce and special sauce.</p>
             <p class="menu-price">₺320,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Chicken+Burger" class="add-btn">Order to Table</a>
         </div>
 
         <!-- PIZZAS -->
 
         <div class="menu-card" data-category="pizzas">
             <img src="assets/images/pizza.jpg" alt="Pepperoni and Mozzarella Pizza">
-            <h3>Pepperoni & Mozzarella Pizza</h3>
+            <h3>Pepperoni &amp; Mozzarella Pizza</h3>
             <span class="popular-tag">★ Popular</span>
             <p>Tomato sauce, mozzarella, pepperoni and fresh basil.</p>
             <p class="menu-price">₺450,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Pepperoni+%26+Mozzarella+Pizza" class="add-btn">Order to Table</a>
         </div>
 
         <div class="menu-card" data-category="pizzas">
@@ -212,7 +215,7 @@
             <h3>Margherita Pizza</h3>
             <p>Tomato sauce, mozzarella and fresh basil.</p>
             <p class="menu-price">₺390,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Margherita+Pizza" class="add-btn">Order to Table</a>
         </div>
 
         <div class="menu-card" data-category="pizzas">
@@ -220,7 +223,7 @@
             <h3>Four Cheese Pizza</h3>
             <p>A delicious combination of four different cheeses.</p>
             <p class="menu-price">₺470,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Four+Cheese+Pizza" class="add-btn">Order to Table</a>
         </div>
 
         <div class="menu-card" data-category="pizzas">
@@ -228,7 +231,7 @@
             <h3>Mexican Pizza</h3>
             <p>Spicy peppers, cheese and special tomato sauce.</p>
             <p class="menu-price">₺460,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Mexican+Pizza" class="add-btn">Order to Table</a>
         </div>
 
         <!-- SIDES & SNACKS -->
@@ -239,7 +242,7 @@
             <span class="popular-tag">★ Popular</span>
             <p>Golden and crispy freshly fried potatoes.</p>
             <p class="menu-price">₺120,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Crispy+Fries" class="add-btn">Order to Table</a>
         </div>
 
         <div class="menu-card" data-category="sides">
@@ -247,7 +250,7 @@
             <h3>Onion Rings</h3>
             <p>Crunchy golden onion rings.</p>
             <p class="menu-price">₺140,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Onion+Rings" class="add-btn">Order to Table</a>
         </div>
 
         <div class="menu-card" data-category="sides">
@@ -255,7 +258,7 @@
             <h3>Chicken Wings</h3>
             <p>Grilled chicken wings with a special sauce.</p>
             <p class="menu-price">₺220,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Chicken+Wings" class="add-btn">Order to Table</a>
         </div>
 
         <div class="menu-card" data-category="sides">
@@ -263,59 +266,59 @@
             <h3>Chicken Nuggets</h3>
             <p>Crispy chicken bites served with dipping sauce.</p>
             <p class="menu-price">₺180,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Chicken+Nuggets" class="add-btn">Order to Table</a>
         </div>
 
         <!-- SALADS -->
 
         <div class="menu-card" data-category="salads">
-            <img src="assets/images/fries.jpg" alt="Caesar Salad">
+            <img src="assets/images/salad.jpg" alt="Caesar Salad">
             <h3>Caesar Salad</h3>
             <p>Fresh lettuce, grilled chicken and Caesar dressing.</p>
             <p class="menu-price">₺260,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Caesar+Salad" class="add-btn">Order to Table</a>
         </div>
 
         <div class="menu-card" data-category="salads">
-            <img src="assets/images/fries.jpg" alt="Greek Salad">
+            <img src="assets/images/salad.jpg" alt="Greek Salad">
             <h3>Greek Salad</h3>
             <p>Fresh vegetables, olives and feta cheese.</p>
             <p class="menu-price">₺230,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Greek+Salad" class="add-btn">Order to Table</a>
         </div>
 
         <div class="menu-card" data-category="salads">
-            <img src="assets/images/fries.jpg" alt="Chicken Salad">
+            <img src="assets/images/salad.jpg" alt="Chicken Salad">
             <h3>Chicken Salad</h3>
             <p>Grilled chicken served with fresh garden greens.</p>
             <p class="menu-price">₺270,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Chicken+Salad" class="add-btn">Order to Table</a>
         </div>
 
         <!-- DESSERTS -->
 
         <div class="menu-card" data-category="desserts">
-            <img src="assets/images/pizza.jpg" alt="Chocolate Brownie">
+            <img src="assets/images/dessert.jpg" alt="Chocolate Brownie">
             <h3>Chocolate Brownie</h3>
             <p>Rich chocolate brownie with a soft center.</p>
             <p class="menu-price">₺160,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Chocolate+Brownie" class="add-btn">Order to Table</a>
         </div>
 
         <div class="menu-card" data-category="desserts">
-            <img src="assets/images/pizza.jpg" alt="Cheesecake">
+            <img src="assets/images/dessert.jpg" alt="Cheesecake">
             <h3>Cheesecake</h3>
             <p>Creamy cheesecake with a sweet topping.</p>
             <p class="menu-price">₺190,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Cheesecake" class="add-btn">Order to Table</a>
         </div>
 
         <div class="menu-card" data-category="desserts">
-            <img src="assets/images/pizza.jpg" alt="Tiramisu">
+            <img src="assets/images/dessert.jpg" alt="Tiramisu">
             <h3>Tiramisu</h3>
             <p>Classic Italian coffee-flavored dessert.</p>
             <p class="menu-price">₺180,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Tiramisu" class="add-btn">Order to Table</a>
         </div>
 
         <!-- DRINKS -->
@@ -326,7 +329,7 @@
             <span class="popular-tag">★ Popular</span>
             <p>Refreshing chilled cola.</p>
             <p class="menu-price">₺75,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Cola" class="add-btn">Order to Table</a>
         </div>
 
         <div class="menu-card" data-category="drinks">
@@ -334,7 +337,7 @@
             <h3>Fresh Lemonade</h3>
             <p>Freshly prepared homemade lemonade.</p>
             <p class="menu-price">₺95,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Fresh+Lemonade" class="add-btn">Order to Table</a>
         </div>
 
         <div class="menu-card" data-category="drinks">
@@ -342,7 +345,7 @@
             <h3>Iced Tea</h3>
             <p>Cold and refreshing iced tea.</p>
             <p class="menu-price">₺80,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Iced+Tea" class="add-btn">Order to Table</a>
         </div>
 
         <div class="menu-card" data-category="drinks">
@@ -350,7 +353,7 @@
             <h3>Milkshake</h3>
             <p>Rich and creamy vanilla milkshake.</p>
             <p class="menu-price">₺150,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Milkshake" class="add-btn">Order to Table</a>
         </div>
 
         <div class="menu-card" data-category="drinks">
@@ -358,7 +361,7 @@
             <h3>Water</h3>
             <p>Fresh bottled drinking water.</p>
             <p class="menu-price">₺30,00</p>
-            <button class="add-btn">Add to Cart</button>
+            <a href="order.php?item=Water" class="add-btn">Order to Table</a>
         </div>
 
     </section>
