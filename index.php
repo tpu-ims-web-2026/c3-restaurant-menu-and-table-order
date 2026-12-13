@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,27 +31,27 @@
         <div class="food-list">
 
             <div class="food">
-                <img src="assets/images/burger.jpg" alt="Burger">
+                <img src="assets/images/burger.jpg" alt="Classic Burger">
                 <h3>Classic Burger</h3>
-                <p>$480.00</p>
+                <p>₺350,00</p>
             </div>
 
             <div class="food">
-                <img src="assets/images/pizza.jpg" alt="Pizza">
-                <h3>Italian Pizza</h3>
-                <p>₺470.00</p>
+                <img src="assets/images/pizza.jpg" alt="Pepperoni & Mozzarella Pizza">
+                <h3>Pepperoni &amp; Mozzarella Pizza</h3>
+                <p>₺450,00</p>
             </div>
 
             <div class="food">
-                <img src="assets/images/fries.jpg" alt="French Fries">
+                <img src="assets/images/fries.jpg" alt="Crispy Fries">
                 <h3>Crispy Fries</h3>
-                <p>₺250.00</p>
+                <p>₺120,00</p>
             </div>
 
             <div class="food">
-               <img src="assets/images/drinks.jpg" alt="Drinks">
-<h3>Cold Drinks</h3>
-                <p>₺70.00</p>
+                <img src="assets/images/drinks.jpg" alt="Cola">
+                <h3>Cola</h3>
+                <p>₺75,00</p>
             </div>
 
         </div>
@@ -67,6 +65,3 @@
 
 </body>
 </html>
-
-
-
