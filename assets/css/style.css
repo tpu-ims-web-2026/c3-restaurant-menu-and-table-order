@@ -1,0 +1,388 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111111;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: #181818;
+    border-bottom: 1px solid #262626;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    color: #ff8c32;
+    letter-spacing: 3px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: #ff8c32;
+}
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #242424, #111111);
+}
+
+.hero h1 {
+    font-size: 58px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #cccccc;
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    background: #ff8c32;
+    color: #111;
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #ffa653;
+}
+
+.popular {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.popular h2 {
+    font-size: 32px;
+    margin-bottom: 25px;
+    color: #ff8c32;
+}
+
+.food-list {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.food {
+    background: #222;
+    padding: 30px;
+    border-radius: 15px;
+    width: 230px;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.food:hover {
+    transform: translateY(-8px);
+}
+
+.food img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.food h3 {
+    margin: 15px 0;
+    color: white;
+}
+
+.food p {
+    color: #ff8c32;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Ortak Sayfa Düzeni (Contact ve Table Order Sayfaları İçin) */
+.page-container {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+}
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.page-heading h1 {
+    color: #ff8c32;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.page-heading p {
+    color: #bbb;
+    font-size: 16px;
+}
+
+.two-col-layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.info-card,
+.form-card {
+    background: #1d1d1d;
+    border: 1px solid #2e2e2e;
+    border-radius: 14px;
+    padding: 28px;
+    flex: 1;
+    min-width: 300px;
+}
+
+.info-card h2,
+.form-card h2 {
+    color: #ff8c32;
+    font-size: 22px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #2e2e2e;
+    padding-bottom: 10px;
+}
+
+.info-item {
+    margin-bottom: 18px;
+}
+
+.info-item strong {
+    display: block;
+    color: #ffb347;
+    margin-bottom: 4px;
+    font-size: 15px;
+}
+
+.info-item p {
+    color: #ccc;
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+/* Form Elemanları */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #e0e0e0;
+}
+
+.form-group label small {
+    color: #aaa;
+    font-weight: normal;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #3a3a3a;
+    background: #121212;
+    color: white;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #ff8c32;
+}
+
+.btn-submit {
+    width: 100%;
+    background: #ff8c32;
+    color: #111;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-submit:hover {
+    background: #ffa653;
+}
+
+.btn-secondary {
+    display: inline-block;
+    background: #2b2b2b;
+    color: #fff;
+    border: 1px solid #444;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-secondary:hover {
+    border-color: #ff8c32;
+    color: #ff8c32;
+}
+
+/* Uyarı ve Doğrulama Kutuları */
+.alert {
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.alert-error {
+    background: rgba(220, 53, 69, 0.16);
+    border: 1px solid #dc3545;
+    color: #ff9aa2;
+}
+
+.alert-error ul {
+    margin-left: 18px;
+}
+
+.alert-success {
+    background: rgba(40, 167, 69, 0.16);
+    border: 1px solid #28a745;
+    color: #9be7ac;
+}
+
+.js-error-text {
+    color: #ff7b89;
+    font-size: 14px;
+    margin-bottom: 12px;
+    min-height: 18px;
+}
+
+/* Sipariş Özeti ve Masa Durumu */
+.order-summary-box {
+    background: #141414;
+    border: 1px solid #2f2f2f;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 18px;
+}
+
+.order-summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #ccc;
+}
+
+.order-summary-total {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #2f2f2f;
+    padding-top: 10px;
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ff8c32;
+}
+
+.order-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.order-history-table th,
+.order-history-table td {
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 1px solid #2c2c2c;
+}
+
+.order-history-table th {
+    color: #ffb347;
+}
+
+footer {
+    background: #181818;
+    padding: 25px;
+    text-align: center;
+    color: #aaa;
+    border-top: 1px solid #262626;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .food {
+        width: 100%;
+    }
+
+    .page-heading h1 {
+        font-size: 28px;
+    }
+
+    .two-col-layout {
+        flex-direction: column;
+    }
+}
