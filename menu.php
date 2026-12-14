@@ -1,3 +1,45 @@
+<?php
+require_once 'config.php';
+
+// Veritabanı henüz içe aktarılmadıysa yedek ürün listesi
+$menuItems = [
+    ['name' => 'Classic Burger', 'category' => 'burgers', 'description' => 'Juicy beef patty with fresh lettuce and tomato.', 'price' => 350, 'image_path' => 'assets/images/burger.jpg', 'is_popular' => 1, 'is_available' => 1],
+    ['name' => 'Cheese Burger', 'category' => 'burgers', 'description' => 'Beef patty topped with melted cheddar cheese.', 'price' => 380, 'image_path' => 'assets/images/cheese_burger.jpg', 'is_popular' => 0, 'is_available' => 1],
+    ['name' => 'BBQ Burger', 'category' => 'burgers', 'description' => 'Grilled beef with smoky barbecue sauce.', 'price' => 410, 'image_path' => 'assets/images/bbq_burger.jpg', 'is_popular' => 0, 'is_available' => 1],
+    ['name' => 'Chicken Burger', 'category' => 'burgers', 'description' => 'Crispy chicken with fresh lettuce and special sauce.', 'price' => 320, 'image_path' => 'assets/images/chicken_burger.jpg', 'is_popular' => 0, 'is_available' => 1],
+    ['name' => 'Pepperoni & Mozzarella Pizza', 'category' => 'pizzas', 'description' => 'Tomato sauce, mozzarella, pepperoni and fresh basil.', 'price' => 450, 'image_path' => 'assets/images/pizza.jpg', 'is_popular' => 1, 'is_available' => 1],
+    ['name' => 'Margherita Pizza', 'category' => 'pizzas', 'description' => 'Tomato sauce, mozzarella and fresh basil.', 'price' => 390, 'image_path' => 'assets/images/margherita_pizza.jpg', 'is_popular' => 0, 'is_available' => 1],
+    ['name' => 'Four Cheese Pizza', 'category' => 'pizzas', 'description' => 'A delicious combination of four different cheeses.', 'price' => 470, 'image_path' => 'assets/images/four_cheese_pizza.jpg', 'is_popular' => 0, 'is_available' => 1],
+    ['name' => 'Mexican Pizza', 'category' => 'pizzas', 'description' => 'Spicy peppers, cheese and special tomato sauce.', 'price' => 460, 'image_path' => 'assets/images/mexican_pizza.jpg', 'is_popular' => 0, 'is_available' => 1],
+    ['name' => 'Crispy Fries', 'category' => 'sides', 'description' => 'Golden and crispy freshly fried potatoes.', 'price' => 120, 'image_path' => 'assets/images/fries.jpg', 'is_popular' => 1, 'is_available' => 1],
+    ['name' => 'Onion Rings', 'category' => 'sides', 'description' => 'Crunchy golden onion rings.', 'price' => 140, 'image_path' => 'assets/images/onion_rings.jpg', 'is_popular' => 0, 'is_available' => 1],
+    ['name' => 'Chicken Wings', 'category' => 'sides', 'description' => 'Grilled chicken wings with a special sauce.', 'price' => 220, 'image_path' => 'assets/images/chicken_wings.jpg', 'is_popular' => 0, 'is_available' => 1],
+    ['name' => 'Chicken Nuggets', 'category' => 'sides', 'description' => 'Crispy chicken bites served with dipping sauce.', 'price' => 180, 'image_path' => 'assets/images/chicken_nuggets.jpg', 'is_popular' => 0, 'is_available' => 1],
+    ['name' => 'Caesar Salad', 'category' => 'salads', 'description' => 'Fresh lettuce, grilled chicken and Caesar dressing.', 'price' => 260, 'image_path' => 'assets/images/salad.jpg', 'is_popular' => 0, 'is_available' => 1],
+    ['name' => 'Greek Salad', 'category' => 'salads', 'description' => 'Fresh vegetables, olives and feta cheese.', 'price' => 230, 'image_path' => 'assets/images/greek_salad.jpg', 'is_popular' => 0, 'is_available' => 1],
+    ['name' => 'Chicken Salad', 'category' => 'salads', 'description' => 'Grilled chicken served with fresh garden greens.', 'price' => 270, 'image_path' => 'assets/images/chicken_salad.jpg', 'is_popular' => 0, 'is_available' => 1],
+    ['name' => 'Chocolate Brownie', 'category' => 'desserts', 'description' => 'Rich chocolate brownie with a soft center.', 'price' => 160, 'image_path' => 'assets/images/dessert.jpg', 'is_popular' => 0, 'is_available' => 1],
+    ['name' => 'Cheesecake', 'category' => 'desserts', 'description' => 'Creamy cheesecake with a sweet topping.', 'price' => 190, 'image_path' => 'assets/images/cheesecake.jpg', 'is_popular' => 0, 'is_available' => 1],
+    ['name' => 'Tiramisu', 'category' => 'desserts', 'description' => 'Classic Italian coffee-flavored dessert.', 'price' => 180, 'image_path' => 'assets/images/tiramisu.jpg', 'is_popular' => 0, 'is_available' => 1],
+    ['name' => 'Cola', 'category' => 'drinks', 'description' => 'Refreshing chilled cola.', 'price' => 75, 'image_path' => 'assets/images/drinks.jpg', 'is_popular' => 1, 'is_available' => 1],
+    ['name' => 'Fresh Lemonade', 'category' => 'drinks', 'description' => 'Freshly prepared homemade lemonade.', 'price' => 95, 'image_path' => 'assets/images/lemonade.jpg', 'is_popular' => 0, 'is_available' => 1],
+    ['name' => 'Iced Tea', 'category' => 'drinks', 'description' => 'Cold and refreshing iced tea.', 'price' => 80, 'image_path' => 'assets/images/iced_tea.jpg', 'is_popular' => 0, 'is_available' => 1],
+    ['name' => 'Milkshake', 'category' => 'drinks', 'description' => 'Rich and creamy vanilla milkshake.', 'price' => 150, 'image_path' => 'assets/images/milkshake.jpg', 'is_popular' => 0, 'is_available' => 1],
+    ['name' => 'Water', 'category' => 'drinks', 'description' => 'Fresh bottled drinking water.', 'price' => 30, 'image_path' => 'assets/images/water.jpg', 'is_popular' => 0, 'is_available' => 1]
+];
+
+if ($pdo instanceof PDO) {
+    try {
+        $stmt = $pdo->query("SELECT name, category, description, price, image_path, is_popular, is_available FROM menu_items ORDER BY id ASC");
+        $dbItems = $stmt->fetchAll();
+        if (!empty($dbItems)) {
+            $menuItems = $dbItems;
+        }
+    } catch (PDOException $e) {
+        // Yedek liste kullanılır
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,27 +51,41 @@
     <style>
         .menu-heading {
             text-align: center;
-            padding: 50px 20px 25px;
+            padding: 50px 20px 20px;
         }
-
         .menu-heading h1 {
             color: #ff8c32;
             font-size: 42px;
         }
-
         .menu-heading p {
             color: #bbb;
         }
-
+        .menu-search-box {
+            max-width: 420px;
+            margin: 18px auto 0;
+            padding: 0 15px;
+        }
+        .menu-search-box input {
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 25px;
+            border: 1px solid #444;
+            background: #1d1d1d;
+            color: #fff;
+            font-size: 15px;
+        }
+        .menu-search-box input:focus {
+            outline: none;
+            border-color: #ff8c32;
+        }
         .menu-filters {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
             gap: 12px;
-            margin: 25px 0 35px;
+            margin: 22px 0 35px;
             padding: 0 15px;
         }
-
         .filter-btn {
             background: #292929;
             color: white;
@@ -39,21 +95,18 @@
             cursor: pointer;
             font-size: 14px;
         }
-
         .filter-btn:hover,
         .filter-btn.active {
             background: #ff8c32;
             color: #111;
             border-color: #ff8c32;
         }
-
         .menu-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 25px;
-            padding: 20px 5%;
+            padding: 20px 5% 50px;
         }
-
         .menu-card {
             background: #202020;
             border-radius: 12px;
@@ -62,35 +115,29 @@
             transition: transform 0.3s;
             overflow: hidden;
         }
-
         .menu-card:hover {
             transform: translateY(-6px);
         }
-
         .menu-card img {
             width: 100%;
             height: 170px;
             object-fit: cover;
             border-radius: 9px;
         }
-
         .menu-card h3 {
             color: white;
             margin: 13px 0 7px;
         }
-
         .menu-card p {
             color: #bbb;
             font-size: 14px;
             min-height: 35px;
         }
-
         .menu-price {
             color: #ff8c32 !important;
             font-size: 19px !important;
             font-weight: bold;
         }
-
         .popular-tag {
             display: inline-block;
             color: #ffb347;
@@ -102,7 +149,17 @@
             font-weight: bold;
             margin-top: 8px;
         }
-
+        .soldout-tag {
+            display: inline-block;
+            color: #ff7b89;
+            background: rgba(220, 53, 69, 0.16);
+            border: 1px solid rgba(220, 53, 69, 0.45);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
         .add-btn {
             display: inline-block;
             text-decoration: none;
@@ -115,32 +172,27 @@
             font-weight: bold;
             margin-top: 8px;
         }
-
         .add-btn:hover {
             background: #ffa75f;
         }
-
-        @media (max-width: 600px) {
-            .menu-heading h1 {
-                font-size: 32px;
-            }
-
-            .menu-grid {
-                padding: 15px;
-            }
+        .add-btn.disabled {
+            background: #444;
+            color: #999;
+            pointer-events: none;
         }
     </style>
 </head>
-
 <body>
 
 <?php include 'header.php'; ?>
 
 <main>
-
     <section class="menu-heading">
         <h1>Explore Our Menu</h1>
         <p>Fresh ingredients. Delicious flavors. Made for you.</p>
+        <div class="menu-search-box">
+            <input type="text" id="menuSearchInput" placeholder="Search dishes by name or ingredient...">
+        </div>
     </section>
 
     <div class="menu-filters">
@@ -154,209 +206,33 @@
     </div>
 
     <section class="menu-grid">
+        <?php foreach ($menuItems as $item): ?>
+            <?php $isAvailable = ((int)($item['is_available'] ?? 1) === 1); ?>
+            <div class="menu-card"
+                 data-category="<?php echo htmlspecialchars($item['category'], ENT_QUOTES, 'UTF-8'); ?>"
+                 data-search="<?php echo htmlspecialchars(strtolower($item['name'] . ' ' . $item['description']), ENT_QUOTES, 'UTF-8'); ?>">
+                <img src="<?php echo htmlspecialchars($item['image_path'], ENT_QUOTES, 'UTF-8'); ?>"
+                     alt="<?php echo htmlspecialchars($item['name'], ENT_QUOTES, 'UTF-8'); ?>">
+                <h3><?php echo htmlspecialchars($item['name'], ENT_QUOTES, 'UTF-8'); ?></h3>
 
-        <!-- BURGERS -->
+                <?php if (!empty($item['is_popular'])): ?>
+                    <span class="popular-tag">★ Popular</span>
+                <?php endif; ?>
+                <?php if (!$isAvailable): ?>
+                    <span class="soldout-tag">Sold Out</span>
+                <?php endif; ?>
 
-        <div class="menu-card" data-category="burgers">
-            <img src="assets/images/burger.jpg" alt="Classic Burger">
-            <h3>Classic Burger</h3>
-            <span class="popular-tag">★ Popular</span>
-            <p>Juicy beef patty with fresh lettuce and tomato.</p>
-            <p class="menu-price">₺350,00</p>
-            <a href="order.php?item=Classic+Burger" class="add-btn">Order to Table</a>
-        </div>
+                <p><?php echo htmlspecialchars($item['description'], ENT_QUOTES, 'UTF-8'); ?></p>
+                <p class="menu-price">₺<?php echo number_format((float)$item['price'], 2, ',', '.'); ?></p>
 
-        <div class="menu-card" data-category="burgers">
-            <img src="assets/images/cheese_burger.jpg" alt="Cheese Burger">
-            <h3>Cheese Burger</h3>
-            <p>Beef patty topped with melted cheddar cheese.</p>
-            <p class="menu-price">₺380,00</p>
-            <a href="order.php?item=Cheese+Burger" class="add-btn">Order to Table</a>
-        </div>
-
-        <div class="menu-card" data-category="burgers">
-            <img src="assets/images/bbq_burger.jpg" alt="BBQ Burger">
-            <h3>BBQ Burger</h3>
-            <p>Grilled beef with smoky barbecue sauce.</p>
-            <p class="menu-price">₺410,00</p>
-            <a href="order.php?item=BBQ+Burger" class="add-btn">Order to Table</a>
-        </div>
-
-        <div class="menu-card" data-category="burgers">
-            <img src="assets/images/chicken_burger.jpg" alt="Chicken Burger">
-            <h3>Chicken Burger</h3>
-            <p>Crispy chicken with fresh lettuce and special sauce.</p>
-            <p class="menu-price">₺320,00</p>
-            <a href="order.php?item=Chicken+Burger" class="add-btn">Order to Table</a>
-        </div>
-
-        <!-- PIZZAS -->
-
-        <div class="menu-card" data-category="pizzas">
-            <img src="assets/images/pizza.jpg" alt="Pepperoni and Mozzarella Pizza">
-            <h3>Pepperoni &amp; Mozzarella Pizza</h3>
-            <span class="popular-tag">★ Popular</span>
-            <p>Tomato sauce, mozzarella, pepperoni and fresh basil.</p>
-            <p class="menu-price">₺450,00</p>
-            <a href="order.php?item=Pepperoni+%26+Mozzarella+Pizza" class="add-btn">Order to Table</a>
-        </div>
-
-        <div class="menu-card" data-category="pizzas">
-            <img src="assets/images/margherita_pizza.jpg" alt="Margherita Pizza">
-            <h3>Margherita Pizza</h3>
-            <p>Tomato sauce, mozzarella and fresh basil.</p>
-            <p class="menu-price">₺390,00</p>
-            <a href="order.php?item=Margherita+Pizza" class="add-btn">Order to Table</a>
-        </div>
-
-        <div class="menu-card" data-category="pizzas">
-            <img src="assets/images/four_cheese_pizza.jpg" alt="Four Cheese Pizza">
-            <h3>Four Cheese Pizza</h3>
-            <p>A delicious combination of four different cheeses.</p>
-            <p class="menu-price">₺470,00</p>
-            <a href="order.php?item=Four+Cheese+Pizza" class="add-btn">Order to Table</a>
-        </div>
-
-        <div class="menu-card" data-category="pizzas">
-            <img src="assets/images/mexican_pizza.jpg" alt="Mexican Pizza">
-            <h3>Mexican Pizza</h3>
-            <p>Spicy peppers, cheese and special tomato sauce.</p>
-            <p class="menu-price">₺460,00</p>
-            <a href="order.php?item=Mexican+Pizza" class="add-btn">Order to Table</a>
-        </div>
-
-        <!-- SIDES & SNACKS -->
-
-        <div class="menu-card" data-category="sides">
-            <img src="assets/images/fries.jpg" alt="Crispy Fries">
-            <h3>Crispy Fries</h3>
-            <span class="popular-tag">★ Popular</span>
-            <p>Golden and crispy freshly fried potatoes.</p>
-            <p class="menu-price">₺120,00</p>
-            <a href="order.php?item=Crispy+Fries" class="add-btn">Order to Table</a>
-        </div>
-
-        <div class="menu-card" data-category="sides">
-            <img src="assets/images/onion_rings.jpg" alt="Onion Rings">
-            <h3>Onion Rings</h3>
-            <p>Crunchy golden onion rings.</p>
-            <p class="menu-price">₺140,00</p>
-            <a href="order.php?item=Onion+Rings" class="add-btn">Order to Table</a>
-        </div>
-
-        <div class="menu-card" data-category="sides">
-            <img src="assets/images/chicken_wings.jpg" alt="Chicken Wings">
-            <h3>Chicken Wings</h3>
-            <p>Grilled chicken wings with a special sauce.</p>
-            <p class="menu-price">₺220,00</p>
-            <a href="order.php?item=Chicken+Wings" class="add-btn">Order to Table</a>
-        </div>
-
-        <div class="menu-card" data-category="sides">
-            <img src="assets/images/chicken_nuggets.jpg" alt="Chicken Nuggets">
-            <h3>Chicken Nuggets</h3>
-            <p>Crispy chicken bites served with dipping sauce.</p>
-            <p class="menu-price">₺180,00</p>
-            <a href="order.php?item=Chicken+Nuggets" class="add-btn">Order to Table</a>
-        </div>
-
-        <!-- SALADS -->
-
-        <div class="menu-card" data-category="salads">
-            <img src="assets/images/salad.jpg" alt="Caesar Salad">
-            <h3>Caesar Salad</h3>
-            <p>Fresh lettuce, grilled chicken and Caesar dressing.</p>
-            <p class="menu-price">₺260,00</p>
-            <a href="order.php?item=Caesar+Salad" class="add-btn">Order to Table</a>
-        </div>
-
-        <div class="menu-card" data-category="salads">
-            <img src="assets/images/greek_salad.jpg" alt="Greek Salad">
-            <h3>Greek Salad</h3>
-            <p>Fresh vegetables, olives and feta cheese.</p>
-            <p class="menu-price">₺230,00</p>
-            <a href="order.php?item=Greek+Salad" class="add-btn">Order to Table</a>
-        </div>
-
-        <div class="menu-card" data-category="salads">
-            <img src="assets/images/chicken_salad.jpg" alt="Chicken Salad">
-            <h3>Chicken Salad</h3>
-            <p>Grilled chicken served with fresh garden greens.</p>
-            <p class="menu-price">₺270,00</p>
-            <a href="order.php?item=Chicken+Salad" class="add-btn">Order to Table</a>
-        </div>
-
-        <!-- DESSERTS -->
-
-        <div class="menu-card" data-category="desserts">
-            <img src="assets/images/dessert.jpg" alt="Chocolate Brownie">
-            <h3>Chocolate Brownie</h3>
-            <p>Rich chocolate brownie with a soft center.</p>
-            <p class="menu-price">₺160,00</p>
-            <a href="order.php?item=Chocolate+Brownie" class="add-btn">Order to Table</a>
-        </div>
-
-        <div class="menu-card" data-category="desserts">
-            <img src="assets/images/cheesecake.jpg" alt="Cheesecake">
-            <h3>Cheesecake</h3>
-            <p>Creamy cheesecake with a sweet topping.</p>
-            <p class="menu-price">₺190,00</p>
-            <a href="order.php?item=Cheesecake" class="add-btn">Order to Table</a>
-        </div>
-
-        <div class="menu-card" data-category="desserts">
-            <img src="assets/images/tiramisu.jpg" alt="Tiramisu">
-            <h3>Tiramisu</h3>
-            <p>Classic Italian coffee-flavored dessert.</p>
-            <p class="menu-price">₺180,00</p>
-            <a href="order.php?item=Tiramisu" class="add-btn">Order to Table</a>
-        </div>
-
-        <!-- DRINKS -->
-
-        <div class="menu-card" data-category="drinks">
-            <img src="assets/images/drinks.jpg" alt="Cola">
-            <h3>Cola</h3>
-            <span class="popular-tag">★ Popular</span>
-            <p>Refreshing chilled cola.</p>
-            <p class="menu-price">₺75,00</p>
-            <a href="order.php?item=Cola" class="add-btn">Order to Table</a>
-        </div>
-
-        <div class="menu-card" data-category="drinks">
-            <img src="assets/images/lemonade.jpg" alt="Fresh Lemonade">
-            <h3>Fresh Lemonade</h3>
-            <p>Freshly prepared homemade lemonade.</p>
-            <p class="menu-price">₺95,00</p>
-            <a href="order.php?item=Fresh+Lemonade" class="add-btn">Order to Table</a>
-        </div>
-
-        <div class="menu-card" data-category="drinks">
-            <img src="assets/images/iced_tea.jpg" alt="Iced Tea">
-            <h3>Iced Tea</h3>
-            <p>Cold and refreshing iced tea.</p>
-            <p class="menu-price">₺80,00</p>
-            <a href="order.php?item=Iced+Tea" class="add-btn">Order to Table</a>
-        </div>
-
-        <div class="menu-card" data-category="drinks">
-            <img src="assets/images/milkshake.jpg" alt="Milkshake">
-            <h3>Milkshake</h3>
-            <p>Rich and creamy vanilla milkshake.</p>
-            <p class="menu-price">₺150,00</p>
-            <a href="order.php?item=Milkshake" class="add-btn">Order to Table</a>
-        </div>
-
-        <div class="menu-card" data-category="drinks">
-            <img src="assets/images/water.jpg" alt="Water">
-            <h3>Water</h3>
-            <p>Fresh bottled drinking water.</p>
-            <p class="menu-price">₺30,00</p>
-            <a href="order.php?item=Water" class="add-btn">Order to Table</a>
-        </div>
-
+                <?php if ($isAvailable): ?>
+                    <a href="order.php?item=<?php echo urlencode($item['name']); ?>" class="add-btn">Order to Table</a>
+                <?php else: ?>
+                    <span class="add-btn disabled">Unavailable</span>
+                <?php endif; ?>
+            </div>
+        <?php endforeach; ?>
     </section>
-
 </main>
 
 <?php include 'footer.php'; ?>
@@ -364,27 +240,28 @@
 <script>
     const filterButtons = document.querySelectorAll(".filter-btn");
     const menuCards = document.querySelectorAll(".menu-card");
+    const searchInput = document.getElementById("menuSearchInput");
+    let activeCategory = "all";
+
+    function applyMenuFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        menuCards.forEach(card => {
+            const matchesCategory = (activeCategory === "all" || card.dataset.category === activeCategory);
+            const matchesSearch = (query === "" || card.dataset.search.includes(query));
+            card.style.display = (matchesCategory && matchesSearch) ? "block" : "none";
+        });
+    }
 
     filterButtons.forEach(button => {
         button.addEventListener("click", () => {
-            const category = button.dataset.filter;
-
-            filterButtons.forEach(btn => {
-                btn.classList.remove("active");
-            });
-
+            activeCategory = button.dataset.filter;
+            filterButtons.forEach(btn => btn.classList.remove("active"));
             button.classList.add("active");
-
-            menuCards.forEach(card => {
-                if (category === "all" ||
-                    card.dataset.category === category) {
-                    card.style.display = "block";
-                } else {
-                    card.style.display = "none";
-                }
-            });
+            applyMenuFilters();
         });
     });
+
+    searchInput.addEventListener("input", applyMenuFilters);
 </script>
 
 </body>
