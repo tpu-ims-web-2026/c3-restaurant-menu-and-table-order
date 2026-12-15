@@ -1,6 +1,3 @@
-CREATE DATABASE IF NOT EXISTS bite_restaurant CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE bite_restaurant;
-
 -- 1. Kullanıcılar Tablosu (Admin ve Müşteriler)
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
